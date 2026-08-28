@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f2ede6"/>
+  <circle cx="200" cy="160" r="70" fill="#ffb84d"/>
+  <rect x="90" y="240" width="220" height="24" rx="12" fill="#e0d6c8"/>
+  <rect x="120" y="280" width="160" height="18" rx="9" fill="#e0d6c8"/>
+  <text x="200" y="360" font-family="Arial, sans-serif" font-size="20" fill="#9a8f80" text-anchor="middle">фото товара</text>
+</svg>
