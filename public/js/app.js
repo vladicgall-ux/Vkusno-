@@ -1,8 +1,31 @@
 (function () {
   const tg = window.Telegram ? window.Telegram.WebApp : null;
+
+  const THEME_VAR_MAP = {
+    bg_color: "--tg-theme-bg-color",
+    text_color: "--tg-theme-text-color",
+    hint_color: "--tg-theme-hint-color",
+    link_color: "--tg-theme-link-color",
+    button_color: "--tg-theme-button-color",
+    button_text_color: "--tg-theme-button-text-color",
+    secondary_bg_color: "--tg-theme-secondary-bg-color"
+  };
+
+  function applyTheme() {
+    if (!tg) return;
+    const params = tg.themeParams || {};
+    Object.entries(THEME_VAR_MAP).forEach(([key, cssVar]) => {
+      if (params[key]) document.documentElement.style.setProperty(cssVar, params[key]);
+    });
+    if (tg.setHeaderColor) tg.setHeaderColor("secondary_bg_color");
+    if (tg.setBackgroundColor && params.bg_color) tg.setBackgroundColor(params.bg_color);
+  }
+
   if (tg) {
     tg.ready();
     tg.expand();
+    applyTheme();
+    tg.onEvent("themeChanged", applyTheme);
   }
 
   let CATALOG = null;
