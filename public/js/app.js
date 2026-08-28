@@ -12,6 +12,7 @@
   const categoriesEl = document.getElementById("categories");
   const productListEl = document.getElementById("product-list");
   const bannerImg = document.getElementById("banner-img");
+  const vkLink = document.getElementById("vk-link");
 
   const cartBtn = document.getElementById("cart-btn");
   const cartCountEl = document.getElementById("cart-count");
@@ -63,6 +64,18 @@
       bannerImg.alt = CATALOG.brand.name || "";
     }
     document.title = (CATALOG.brand && CATALOG.brand.name) || document.title;
+
+    const vkUrl = CATALOG.brand && CATALOG.brand.vk;
+    if (vkUrl) {
+      vkLink.href = vkUrl;
+      vkLink.hidden = false;
+      vkLink.addEventListener("click", (e) => {
+        if (tg && tg.openLink) {
+          e.preventDefault();
+          tg.openLink(vkUrl);
+        }
+      });
+    }
   }
 
   function renderCategories() {

@@ -18,9 +18,27 @@ body {
   padding-bottom: 90px;
 }
 
+.banner {
+  position: relative;
+}
+
 .banner img {
   width: 100%;
   display: block;
+}
+
+.vk-link {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(2px);
 }
 
 .categories {
