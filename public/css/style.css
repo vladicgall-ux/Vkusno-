@@ -175,11 +175,11 @@ body {
   z-index: 20;
 }
 
-.cart-sheet {
+.sheet {
   background: var(--bg);
   color: var(--text);
   width: 100%;
-  max-height: 80vh;
+  max-height: 85vh;
   border-radius: 16px 16px 0 0;
   padding: 16px;
   display: flex;
@@ -187,14 +187,14 @@ body {
   overflow: hidden;
 }
 
-.cart-sheet-header {
+.sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 8px;
 }
 
-.cart-sheet-header h2 {
+.sheet-header h2 {
   font-size: 18px;
   margin: 0;
 }
@@ -271,4 +271,80 @@ body {
   text-align: center;
   color: var(--hint);
   padding: 24px 0;
+}
+
+.checkout-form {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--hint);
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--secondary-bg);
+  background: var(--secondary-bg);
+  color: var(--text);
+}
+
+.phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.phone-row input {
+  flex: 1;
+}
+
+.secondary-btn {
+  border: none;
+  border-radius: 10px;
+  background: var(--secondary-bg);
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.delivery-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--secondary-bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background: var(--button);
+  color: var(--button-text);
+}
+
+.checkout-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 15px;
+  border-top: 1px solid var(--secondary-bg);
 }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Вкусно едем — заказ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="banner">
+  <img id="banner-img" src="/images/banner/banner.svg" alt="Вкусно едем">
+</header>
+
+<nav id="categories" class="categories"></nav>
+
+<main id="product-list" class="product-list"></main>
+
+<button id="cart-btn" class="cart-btn" hidden>
+  <span>🛒 Корзина</span>
+  <span id="cart-count" class="cart-count">0</span>
+  <span id="cart-total" class="cart-total">0 ₽</span>
+</button>
+
+<!-- Корзина -->
+<div id="cart-overlay" class="overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Ваш заказ</h2>
+      <button id="cart-close" class="icon-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-summary">
+      <span>Итого</span>
+      <strong id="cart-summary-total">0 ₽</strong>
+    </div>
+    <button id="to-checkout-btn" class="checkout-btn">Оформить заказ</button>
+  </div>
+</div>
+
+<!-- Оформление заказа -->
+<div id="checkout-overlay" class="overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>Оформление заказа</h2>
+      <button id="checkout-close" class="icon-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <form id="checkout-form" class="checkout-form">
+      <label>
+        Имя
+        <input type="text" id="f-name" required autocomplete="name">
+      </label>
+
+      <label>
+        Телефон
+        <div class="phone-row">
+          <input type="tel" id="f-phone" required autocomplete="tel" placeholder="+7 900 000-00-00">
+          <button type="button" id="request-contact-btn" class="secondary-btn">Из Telegram</button>
+        </div>
+      </label>
+
+      <div class="delivery-toggle">
+        <button type="button" class="toggle-btn active" data-value="pickup">Самовывоз</button>
+        <button type="button" class="toggle-btn" data-value="delivery">Доставка</button>
+      </div>
+
+      <label id="address-field" hidden>
+        Адрес доставки
+        <input type="text" id="f-address" autocomplete="street-address">
+      </label>
+
+      <label>
+        Комментарий (необязательно)
+        <textarea id="f-comment" rows="2"></textarea>
+      </label>
+
+      <div class="checkout-summary">
+        <span>Итого</span>
+        <strong id="checkout-total">0 ₽</strong>
+      </div>
+
+      <button type="submit" class="checkout-btn">Подтвердить заказ</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
