@@ -1,0 +1,18 @@
+{
+  "name": "vkusno-edem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram Mini App: каталог, корзина, оформление заказа + бот",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "sync-vk": "node -e \"require('./server/vkSync').syncCatalogFromVk().then(ok => process.exit(ok ? 0 : 1))\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
