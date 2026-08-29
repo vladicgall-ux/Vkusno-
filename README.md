@@ -28,7 +28,7 @@
 ├── public/                 # статика Mini App
 │   ├── index.html
 │   ├── css/style.css
-│   ├── js/app.js            # каталог, корзина, экран оформления заказа
+│   ├── js/main.js           # каталог, корзина, экран оформления заказа
 │   └── images/
 │       ├── banner/banner.svg        # ЗАМЕНИТЕ на баннер бренда из ВК
 │       └── products/placeholder.svg # ЗАМЕНИТЕ на фото товаров из ВК
