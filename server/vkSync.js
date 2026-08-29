@@ -9,6 +9,7 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 const { ITEMS_FILE, VK_TOKEN, VK_GROUP, VK_API_VERSION } = require('./config');
 
 const VK_API_URL = 'https://api.vk.com/method/';
@@ -148,6 +149,7 @@ async function syncCatalogFromVk() {
   }
   if (!catalog) return false;
 
+  fs.mkdirSync(path.dirname(ITEMS_FILE), { recursive: true });
   fs.writeFileSync(ITEMS_FILE, JSON.stringify(catalog, null, 2), 'utf-8');
   console.log(`VK sync: обновлено, товаров — ${catalog.products.length}`);
   return true;
